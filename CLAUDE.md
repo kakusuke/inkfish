@@ -98,3 +98,7 @@ WebView 側は「中身」と「ガワ」に分かれる。ガワは窓の形式
 - **線・左右を結ぶ帯・スクロールの対応点は、すべて `changeSpans()` から出す。**
   別々に組み立てると、出し方の違いがそのままズレになって出る。近い差分はつながず、
   ハンク 1 つが線 1 本
+- **CSP は `npm run tauri dev` では効かない** (`tauri.conf.json` の `csp`)。読み込み元を
+  増やしたらビルドしたもので確かめる。`script-src` は緩めず、
+  `dangerousDisableAssetCspModification` の `style-src` は外さないこと (外すと Mermaid と
+  Marp が実行時に作る `<style>` が止まりうる)
